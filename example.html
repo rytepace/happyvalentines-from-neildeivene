@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Gift</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Pinalitan ang background color sa mas light blue */
+            background-color: #bfe2ff;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Container para sa mga floating emojis */
+        #flowerContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-flower {
+            position: absolute;
+            font-size: 24px;
+            animation: floatFlowers linear infinite;
+            opacity: 0.7;
+            /* Filter para siguradong blue ang kulay ng emoji */
+            filter: hue-rotate(180deg) saturate(100%);
+        }
+
+        @keyframes floatFlowers {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            perspective: 1000px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .hidden { display: none !important; }
+
+        /* 1. Gift Box */
+        .gift-box {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.5s;
+        }
+        .gift-box:hover { transform: scale(1.1); }
+
+        /* 2. Envelope */
+        .envelope-wrapper {
+            cursor: pointer;
+            position: relative;
+        }
+        .envelope {
+            width: 200px;
+            height: 150px;
+            background-color: #42a5f5; /* Blue envelope */
+            position: relative;
+            margin: 0 auto;
+            transition: transform 0.5s;
+        }
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-style: solid;
+            border-width: 75px 100px;
+            border-color: #1e88e5 #42a5f5 #42a5f5 #42a5f5;
+            z-index: 2;
+        }
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-style: solid;
+            border-width: 75px 100px;
+            border-color: transparent transparent #1565c0 transparent;
+            z-index: 1;
+        }
+
+        /* 3. Letter */
+        .letter {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 600px;
+            height: 80vh;
+            overflow-y: auto;
+            position: absolute;
+            transition: transform 0.5s ease-in-out, opacity 0.5s;
+            z-index: 10;
+            transform: scale(0);
+            opacity: 0;
+        }
+        
+        .letter.open {
+            transform: scale(1);
+            opacity: 1;
+            position: relative;
+        }
+
+        h2 { color: #1565c0; margin-top: 0; text-align: center; }
+        
+        .music-container {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 11;
+        }
+        
+        audio { width: 100%; outline: none; }
+        
+        p { color: #333; line-height: 1.6; margin-bottom: 15px; text-align: justify; }
+
+        .button-container {
+            margin-top: 25px;
+            text-align: center;
+            position: sticky;
+            bottom: 0;
+            background-color: white;
+            padding: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #1565c0;
+            color: white;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="flowerContainer"></div>
+
+    <div class="container">
+        
+        <div id="gift" class="gift-box" onclick="giftToEnvelope()">🎁</div>
+
+        <div id="envelope" class="envelope-wrapper hidden" onclick="envelopeToLetter()">
+            <div class="envelope"></div>
+            <p>Click to open</p>
+        </div>
+
+        <div id="letter" class="letter hidden">
+            <div class="music-container">
+                <audio id="bgMusic" controls>
+                    <source src="Dito Sa 'kin by Earl Agustin (Lyrics) [55-6qduY_ic].mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            
+            <h2>Ang nilalaman nang aking nadarama
+</h2>
+            
+            <p>‎Magandang Araw sa'yo sinta, sana'y basahin mo ito hanggang sa pangwakas. Ang totoo ay hindi ko alam kung pa'no o saan ko ito sisimulan, ngunit sinisigurado kona lahat ng nababasa mo rito ay galing pa sa pinaka sentro ng aking puso. Walang halong biro ito'y totoo, sayo ay hindi mag loloko. 
+‎
+‎Simulan natin sa Araw ng una nating pag uusap, sa ganap na labing isat labing pito ng gabi noong ikatlong Araw ng desyembre sa taon na dalawang libot dalawangput Lima ay tayo'y unang nag usap. Tayo'y hindi ganap na mag kakilala pero nakuha mo ang aking atensyon sa simpleng "hi" at "hello" mo lamang, at ako'y rumesponde naman ng "yo" at "sino ito?" na hindi ko man lang napagtanto ng Oras na yan na ikaw na pala ang magiging linawanag at mag bibigay buhay sa madilim at lanta kong mundo. Aaminin ko sayo na may mga iba rin akong nakakausap sa lm noon, dahil ang app na 'yan ay aking pamatay Oras lamang sa mga Araw o Oras na ako'y wala nang ginagawa. Pero sinong mag aakala na sa ating pag uusap ay ang gaan ng aking pakiramdam, walang halong biro't pag loloko. Hindi kita kailangan ikumpara sa ibang nakausap ko sa lm at ayokong ikumpara ka kahit kanino, sa kadahilanang ikay naiiba at mas nag niningning maliban sa aking Ina s'yempre hehehe. Pareho kopo kayong love e😽, 
+‎Aishiteru Aliah Mayumi R. Talagtag (kinasal sa pangalan yarn, kidding). Binibining. Aliah Mayumi P. Rubias, Aishiteru🫶🏻 I mean it a lot. Alam ko na habang binabasa mo ito, kahit hindi ako ganon kasigurado hindi mawawala sayo ang salitang "oa", "oa naman ng lalaking ito🙄" 😸. Wait nawala ako sa momentum, HAHAHAHAHA. Okie ipag patuloy na natin ang pag papahayag ng aking nadarama. Gaya nga ng sabi ko ikay walang katumbas at wala nang hihigit pa sa taglay mong kagandahan, hindi panlabas na anyo ang aking tinutukoy kundi ang nilalaman ng iyong puso at nang iyong pag ka tao. Kaya laking pasalamat ko sa itaas na ikaw aking nakilala, ang aking nadarama'y hindi maipaliwanag. Sapagkat ako'y naging maswerteng kumag din, bukod sa iyong kadagandagang taglay ika'y nag  tataglay din na kabusilakan kaya't napa sabi nalang ako sa sarile kona "Ang swerte ng makakasama neto pang habang buhay, at sana'y ako yun" "Kasi s'ya na yan ih, IKAW NA YAN EH" kalapastangan ang ika'y hindi ibigin, kalokohan ang hindi kita isipin. Kung ang mundo man ay biglang magugunaw, ikaw ang taong una kong hahanapin at sa dulo ng aking buhay sa pinaka huling Araw, Oras, Minuto at sigundo ng aking hininga (baho noh) hindi ko sasabihin kundi ipararamdam ko sayo ang pagmamahal ko. Mabalik tayo sa kasagsagan ng ating pag sisimula, marahil napapaisip ka ngayon na baka ang nilalaman ng mensaheng ito ay simulat unang Araw hanggang sa Araw ng binabasa mo ito. S'yempre naman...hindi baka'y maumay ka kakabasa at di mona ito'y basahin pa. Alaey wawa man ang lalaking ine. To Continue sa kalagitnaan ng ating pag kikilalanan ay ikay biglang nag laho (shet sakit nun huhu, wag mona po ulit yun ha🥺) ikay parang Bula na nag laho sa Araw ng Sabado noong Ika labingput tatlo ng Desyembre. Hindi ko agad naisip na ikay biglang manlalamig, dahil hindi ko alam ang totoong kalagayan mo ng mga Araw na 'yon. Ako'y nag aalala na baka may hindi magandang nang yare sayo, kamusta kana kaya. Ikay ligtas lang ba? Ano nang yare at bigla kang nawala. Kamusta ang kalusugan at kalagayan mo? Na onti-onting dumidilim at nalalanta ang mundo ko, simulat sapul non dina kaylan man ako'y iibig. Ako'y mag fofocus at mag lock in para sa sarileng kapakanan, hanggang sa sa ikalimang Araw simula ng iyong pag laho noong Ika labingput walo ng Desyembre sa ganap na Alas onse't trenta sais ikay biglang nag paramdam muli. Binasa ko ang iyong mensahe ngunit hindi na muna ako tumugon, sa kadahilanang hindi ko maintindihan ang nang yayare. Binasa ko ito ng paulit ulit, inunawa at inintindi ko ito ng maigi kaya't di muna ako tumugon agad. Dahil mas kaylangan ko maging kalmado upang makipag ugnayan ulit sayo ng mahinahon. Kaya sa araw ng kapanganakan ng ating taga pag ligtas at taga pag likha, linakasan ko ang aking loob at ako'y tumugon na sa iyong mensahe. Sa isip ko'y baka hindi kana kaylan man makipag ugnayan sa'kin, at kaylangan kona siguro tanggapin ang kapalarang ito. Ngunit ikay nag reply ulit, tilay nabuhayan ulit ang aking pag katao. Hindi ko mapigilan ang mga luha na tumulo, dahil sinong mag aakala na tayo'y muling mag kakausap. Na para bang hindi ito ang continuation ng ating Storya, kundi this is how we gonna start our story na tayo ang bida hanggang dulo. Simulat sa Araw na yun, walang pag kagising sa umaga at bago matulog sa gabi na hindi ikaw ang aking naiisip. Dahil sa aking mga pangarap ikay aking sinama, hangad ko ang magandang kinabukasan para sa ating dalawa. Ako'y mag susumikap para sa ating dalawa, alam  kona hindi ko matutumbasan ang pagmamahal sa'yo ng iyong ama. Hinahangaan ko ang iyong ama, sa lahat ng kaniyang pinagdadaanan at linampasang pag subok sa buhay s'yay hindi sumuko. Kaya tinitingala ko s'ya sa kaniyang pag ka lalaki, at pagiging Padre de pamilya. Hindi kopa s'ya lubos na ganon kilala pero idolo kona iyong ama, na balang Araw ako'y magiging katulad n'ya sa sarile kong version. Hindi ko man s'ya maging pareho, pero ako'y magiging mahusay na lalaki sa sarileng at orihinal na version ng aking pag ka tao. Na ibibigay ko sa ating dalawa ang magandang kinabukasan. Idol kita pa! (papa mo) mahal na mahal kopo ang iyong ikalawang anak 🫶🏻. Binibining. Aliah Mayumi P. Rubias, ipina pangako ko sayo na ika'y mamahalin ng lubos at tapat, ako'y mag susumikap para sa ating kinabukasan. At magiging kinabukasan ng ating mga anak, just kidding hehehe😜. Tayo'y mag focus muna sa ating dalawa, t'saka na muna sila. Kami muna ng iyong mommy mga anak, kami muna'y mag papayaman at s'ya muna ang ituturing kong baby 😝. Dito kona muna ito tatapusin ang mensahe na ito, to be continue.</p>
+
+            <div class="button-container">
+                <button onclick="goToNextPage()">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- JS EMOJI FLOWERS ---
+        const container = document.getElementById('flowerContainer');
+        const flowerCount = 40;
+
+        for (let i = 0; i < flowerCount; i++) {
+            createFlower();
+        }
+
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('floating-flower');
+            
+            
+            flower.innerText = '🌻'; 
+            
+            // Randomize position, size, and speed
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 5 + 5 + 's'; // 5-10s
+            flower.style.animationDelay = Math.random() * 5 + 's';
+            flower.style.fontSize = Math.random() * 20 + 20 + 'px'; // 20-40px
+            
+            container.appendChild(flower);
+        }
+
+        // --- LETTER INTERACTION ---
+        function giftToEnvelope() {
+            document.getElementById('gift').classList.add('hidden');
+            document.getElementById('envelope').classList.remove('hidden');
+        }
+
+        function envelopeToLetter() {
+            document.getElementById('envelope').classList.add('hidden');
+            const letter = document.getElementById('letter');
+            letter.classList.remove('hidden');
+            setTimeout(() => {
+                letter.classList.add('open');
+                // Auto-play music when letter opens
+                const audio = document.getElementById('bgMusic');
+                audio.play().catch(error => {
+                    console.log("Audio autoplay prevented. User interaction needed.");
+                });
+            }, 10);
+        }
+
+        function goToNextPage() {
+            window.location.href = 'flowers.html';
+        }
+    </script>
+</body>
+</html>

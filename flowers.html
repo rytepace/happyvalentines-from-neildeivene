@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Bouquet Delivery</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: rgb(83, 212, 254); /* Light Blue Background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+       
+        .floating-dog {
+            position: absolute;
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        #container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10; /* Make sure container is above the dog */
+        }
+
+        h1 {
+            color: #55b7c7;
+            margin-bottom: 5px;
+        }
+
+        p {
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        .bouquet-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .bouquet-container:hover {
+            transform: scale(1.05);
+        }
+
+        .flower {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #72cbd7;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .flower:hover {
+            transform: scale(1.2);
+            background-color: #55b7c7;
+        }
+
+        /* Flower Positions */
+        #f1 { top: 20px; left: 100px; }
+        #f2 { top: 10px; left: 150px; }
+        #f3 { top: 20px; left: 200px; }
+        #f4 { top: 60px; left: 80px; }
+        #f5 { top: 70px; left: 150px; }
+        #f6 { top: 60px; left: 220px; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #message-screen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+            width: 250px;
+        }
+
+        #back-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #55b7c7;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-dog" style="top: 10%; left: 10%;">🐶</div>
+    <div class="floating-dog" style="bottom: 15%; right: 10%; animation-delay: 2s;">🐶</div>
+    <div class="floating-dog" style="top: 10%; left: 10%;">🐶</div>
+    <div class="floating-dog" style="bottom: 15%; right: 10%; animation-delay: 2s;">🐶</div>
+    <div class="floating-dog" style="top: 10%; left: 10%;">🐶</div>
+    <div class="floating-dog" style="bottom: 15%; right: 10%; animation-delay: 2s;">🐶</div>
+
+    <div id="container">
+        <div id="main-screen">
+            <h1>Flower Bouquet Delivery!</h1>
+            <p>TAP TO RECEIVE</p>
+            <div class="bouquet-container" onclick="showBouquet()">
+                <svg width="200" height="200" viewBox="0 0 100 100">
+                    <path d="M10 20 L50 50 L90 20 M10 20 L10 80 L90 80 L90 20 Z" fill="none" stroke="#55b7c7" stroke-width="3"/>
+                </svg>
+            </div>
+        </div>
+
+        <div id="bouquet-screen" class="hidden">
+            <h1>Happy Valentine's Day!</h1>
+            <p>click any flower for a surprise message</p>
+            <div style="position: relative; height: 200px; width: 300px; margin: auto;">
+                <div class="flower" id="f1" onclick="showMessage(0)">🌷</div>
+                <div class="flower" id="f2" onclick="showMessage(1)">🌷</div>
+                <div class="flower" id="f3" onclick="showMessage(2)">🌷</div>
+                <div class="flower" id="f4" onclick="showMessage(3)">🌷</div>
+                <div class="flower" id="f5" onclick="showMessage(4)">🌷</div>
+                <div class="flower" id="f6" onclick="showMessage(5)">🌷</div>
+            </div>
+        </div>
+
+        <div id="message-screen">
+            <h2 id="message-text"></h2>
+            <button id="back-btn" onclick="hideMessage()">BACK</button>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            "Loving you feels like finally coming home to myself ",
+            "You did not just change my days… you changed the way I see my future",
+            "Hindi ako magaling sa salita, pero sana maramdaman mo kung gaano ka kahalaga sa’kin.",
+            "Ikaw yung dasal na hindi ko namalayang sinagot na pala",
+            "I choose you  not only when it’s easy, but especially when it’s hard",
+            "You are not just someone I love, you are the person I refuse to lose"
+        ];
+
+        function showBouquet() {
+            document.getElementById('main-screen').classList.add('hidden');
+            document.getElementById('bouquet-screen').classList.remove('hidden');
+        }
+
+        function showMessage(index) {
+            document.getElementById('bouquet-screen').classList.add('hidden');
+            document.getElementById('message-screen').style.display = 'flex';
+            document.getElementById('message-text').innerText = messages[index];
+        }
+
+        function hideMessage() {
+            document.getElementById('message-screen').style.display = 'none';
+            document.getElementById('bouquet-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

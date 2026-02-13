@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>password</title>
+    <style>
+       
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden; 
+            background-color: #ADD8E6; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+        }
+
+        #tulipCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.85); 
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+
+        h1 {
+            color: #d9534f; 
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        #subtitle {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        input[type="password"] {
+            padding: 15px;
+            font-size: 1.2em;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            text-align: center;
+            margin-bottom: 20px;
+            width: 80%;
+        }
+
+        .cute-button {
+            background-color: #d9534f;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, background-color 0.2s;
+            text-decoration: none;
+        }
+
+        .cute-button:hover {
+            background-color: #c9302c;
+            transform: scale(1.05);
+        }
+
+       
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 25px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .close-btn {
+            background-color: #d9534f;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="tulipCanvas"></canvas>
+
+    <div class="container">
+        <h1>Oops!</h1>
+        <p id="subtitle">Enter password to continue</p>
+        
+        <input type="password" id="passwordInput" placeholder="Password" maxlength="4">
+        
+        <br>
+        <button onclick="checkPassword()" class="cute-button">SUBMIT</button>
+    </div>
+
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <h2 style="color: #d9534f;">aray ko! 😢</h2>
+            <p>Wrong password, you sure you're my baby?</p>
+            <button class="close-btn" onclick="closeModal()">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        
+        const canvas = document.getElementById('tulipCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const tulips = [];
+        for (let i = 0; i < 30; i++) {
+            tulips.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 20 + 20,
+                speed: Math.random() * 0.5 + 0.2
+            });
+        }
+
+        function drawTulips() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            tulips.forEach(tulip => {
+                ctx.font = `${tulip.size}px Arial`;
+                ctx.fillText('🌷', tulip.x, tulip.y);
+                
+                tulip.y += tulip.speed;
+                
+                if (tulip.y > canvas.height) {
+                    tulip.y = -50;
+                    tulip.x = Math.random() * canvas.width;
+                }
+            });
+
+            requestAnimationFrame(drawTulips);
+        }
+        drawTulips();
+
+        
+        function checkPassword() {
+            
+            const correctPassword = "1203"; 
+            const input = document.getElementById("passwordInput").value;
+            const modal = document.getElementById("errorModal");
+
+            if (input === correctPassword) {
+                
+                window.location.href = "index.html";
+            } else {
+                
+                modal.style.display = "block";
+                document.getElementById("passwordInput").value = "";
+            }
+        }
+
+        function closeModal() {
+            document.getElementById("errorModal").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById("errorModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Message</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            /* Inalis ang lightblue background, pinalitan ng gradient */
+            background: lightblue;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: rgb(195, 72, 93);
+            position: relative;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .background-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            background-color: rgba(21, 7, 213, 0.5);
+            display: inline-block;
+            height: 20px;
+            margin: 0 10px;
+            transform: rotate(-45deg);
+            width: 20px;
+            animation: floatHearts 10s infinite linear;
+            bottom: -50px;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            background-color: rgba(23, 10, 255, 0.5);
+            border-radius: 50%;
+            height: 20px;
+            position: absolute;
+            width: 20px;
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 10px;
+            top: 0;
+        }
+
+        @keyframes floatHearts {
+            0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(-45deg); opacity: 0; }
+        }
+        /* ---------------------------- */
+
+        .container {
+            text-align: center;
+            background: rgb(96, 195, 227); /* Medyo transparent para kita ang bg */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease-out;
+            user-select: none;
+            cursor: grab;
+            backdrop-filter: blur(5px);
+            border: 2px solid white;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        img {
+            max-width: 300px;
+            border-radius: 15px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-hearts">
+        <div class="heart" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="heart" style="left: 30%; animation-delay: 2s; animation-duration: 8s;"></div>
+        <div class="heart" style="left: 50%; animation-delay: 4s;"></div>
+        <div class="heart" style="left: 70%; animation-delay: 1s; animation-duration: 12s;"></div>
+        <div class="heart" style="left: 85%; animation-delay: 3s;"></div>
+    </div>
+
+    <div class="container" id="messageCard">
+        <h1>Yayyy! Arigatou Gusaimasu! ✨</h1>
+        <h1>If you still want to continue, press and drag the dancing dog to the right.</h1>
+        <img src="Dance Dancing Husky GIF.gif" alt="Dancing Dog"
+    </div>
+
+    <script>
+        const card = document.getElementById('messageCard');
+        let startX = 0;
+        let currentX = 0;
+        let isDragging = false;
+
+        // Mouse Events
+        card.addEventListener('mousedown', dragStart);
+        document.addEventListener('mousemove', dragAction);
+        document.addEventListener('mouseup', dragEnd);
+
+        // Touch Events (para sa mobile)
+        card.addEventListener('touchstart', dragStart);
+        document.addEventListener('touchmove', dragAction);
+        document.addEventListener('touchend', dragEnd);
+
+        function dragStart(e) {
+            isDragging = true;
+            startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+            card.style.transition = 'none';
+            card.style.cursor = 'grabbing';
+        }
+
+        function dragAction(e) {
+            if (!isDragging) return;
+            const x = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+            currentX = x - startX;
+            
+            // Payagan lang i-swipe pakanan
+            if (currentX > 0) {
+                card.style.transform = `translateX(${currentX}px) rotate(${currentX / 20}deg)`;
+            }
+        }
+
+        function dragEnd() {
+            isDragging = false;
+            card.style.transition = 'transform 0.5s ease-out';
+            card.style.cursor = 'grab';
+            
+            // Kung na-swipe ng malayo pakanan, ilipat sa next page
+            if (currentX > 200) {
+                card.style.transform = `translateX(150vw) rotate(30deg)`;
+         
+                setTimeout(() => {
+                    window.location.href = "example.html"; // Palitan ito ng target page mo
+                }, 500);
+            } else {
+                // Bumalik sa gitna kung hindi sapat ang swipe
+                card.style.transform = 'translateX(0) rotate(0deg)';
+                currentX = 0;
+            }
+        }
+    </script>
+</body>
+</html>
